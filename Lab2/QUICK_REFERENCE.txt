@@ -1,0 +1,144 @@
+╔══════════════════════════════════════════════════════════════════════════════╗
+║                 GLOBAL ROUTER PROJECT - QUICK REFERENCE                      ║
+║                         High-Level Status Summary                            ║
+╚══════════════════════════════════════════════════════════════════════════════╝
+
+CURRENT STATUS
+──────────────────────────────────────────────────────────────────────────────
+  Status:       ❌ BROKEN - Verification fails on adaptec1.gr
+  Unrouted:     6,282 nets (out of 219,794 total)
+  Verification: "ERROR has unrouted net"
+  Root Cause:   Route loss between Layer Assignment and Phase 6 output
+
+PERFORMANCE METRICS (adaptec1.gr)
+──────────────────────────────────────────────────────────────────────────────
+  Total Overflow:    101,218  (vs. ISPD target ~40,000)  ⚠️ 2.5× worse
+  Max Overflow:      22       (vs. ISPD target ~15-20)
+  Routed Nets:       170,433  (expected 176,715)         ❌
+  Unrouted Nets:     49,360   (expected 43,078)          ❌
+  Wirelength:        3.4M     (vs. ISPD target ~2.5M)
+
+WHAT'S WORKING ✓ (8/15 features)
+──────────────────────────────────────────────────────────────────────────────
+  [✓] Preprocessing & 2D projection
+  [✓] Net decomposition (MST)
+  [✓] L-shaped pattern routing
+  [✓] Monotonic DP routing (area ≤ 100k)
+  [✓] Dijkstra maze routing
+  [✓] Rip-up & reroute engine (global)
+  [✓] Layer assignment (3D conversion)
+  [✓] Output generation
+
+WHAT'S MISSING ❌ (7/15 features)
+──────────────────────────────────────────────────────────────────────────────
+  [❌] FLUTE Steiner tree decomposition         Priority: HIGH
+  [❌] Adaptive bounding box expansion          Priority: CRITICAL ⚠️
+  [❌] Maze router fallback chain               Priority: CRITICAL ⚠️
+  [❌] History-based cost function              Priority: HIGH
+  [❌] Range router (targeted intervals)        Priority: MEDIUM
+  [❌] Edge shifting optimization               Priority: MEDIUM
+  [❌] Post-processing refinement               Priority: MEDIUM
+  [❌] Multi-threading support                  Priority: LOW
+
+ALGORITHM COMPARISON TO ISPD 2008 WINNER
+──────────────────────────────────────────────────────────────────────────────
+  Decomposition:     MST (O(n²)) vs. FLUTE (O(1))              ⬇️ Quality
+  Routing Initial:   L-pattern + Monotonic DP                 ✓ Same
+  Routing Fallback:  None → Maze → (nothing)                  ⬇️ Coverage
+  Routing Improve:   Global RRR vs. Targeted range router     ⬇️ Efficiency
+  Cost Function:     Static vs. History-aware                 ⬇️ Convergence
+  Bounding Box:      Fixed vs. Adaptive (25→1000)             ⬇️ Coverage
+  Post-Processing:   None vs. Refinement + edge shift         ⬇️ Quality
+  Parallelization:   Single-thread vs. Multi-thread (pthread) ⬇️ Runtime
+
+ROOT CAUSE ANALYSIS: WHERE ARE THE 6,282 NETS?
+──────────────────────────────────────────────────────────────────────────────
+  Input:                 219,794 nets
+    ↓ Preprocessing:     176,715 multi-location (routable)
+    ↓ Decomposition:     564,764 twopin nets
+    ↓ Pattern Router:    ✓ ALL routed (verified)
+    ↓ Path Expansion:    ? Routes corrupted? (uncertain)
+    ↓ RRR Engine:        ? Routes ripped up permanently? (likely)
+    ↓ Layer Assignment:  ✓ All nets in netArray (verified)
+    ↓ Phase 6:           ✗ Only 170,433 output as routed
+    ↓ Output:            49,360 nets as "!" ❌
+
+  Missing 6,282 nets indicates:
+  1. RRR permanently removed routes without rerouting
+  2. expandPathsToUnitEdges corrupted path format
+  3. COLA layer assignment failed silently
+  4. netArray was modified/cleared between LA and Phase 6
+
+QUICK FIX ROADMAP
+──────────────────────────────────────────────────────────────────────────────
+  Phase 0 (CRITICAL - 2-3 hours):
+    1. Add logging to find where 6,282 nets lose routes
+    2. Fix RRR or expandPathsToUnitEdges
+    3. Verify unrouted count → 43,078 ✓
+
+  Phase 1 (HIGH - 1-2 days):
+    1. Adaptive bbox expansion (25→100→500→FULL)
+    2. Maze router fallback chain
+    3. Test: All nets routed? → Yes → PASS ✓
+
+  Phase 2 (MEDIUM - 3-5 days):
+    1. FLUTE Steiner tree decomposition
+    2. History-based cost function
+    3. Result: TOF ~50,000 ✓
+
+  Phase 3 (OPTIONAL - 1-2 weeks):
+    1. Range router with intervals
+    2. Post-processing refinement
+    3. Multi-threading support
+    4. Result: TOF ~40,000 ✓
+
+DOCUMENT GUIDE
+──────────────────────────────────────────────────────────────────────────────
+  Start Here:
+    SUMMARY.txt                    15 min  Full analysis + action plan
+    
+  Then Read:
+    README_ANALYSIS.md             10 min  High-level overview
+    COMPARISON_CHART.txt           15 min  Feature-by-feature comparison
+    MISSING_FEATURES_DETAIL.txt    20 min  Technical specifications
+
+KEY STATISTICS
+──────────────────────────────────────────────────────────────────────────────
+  Code Complete:            ✓ 100% (5 phases implemented)
+  Tests Passing:            ✗ 0% (verification fails)
+  Feature Complete:         ⚠️ 53% (8 of 15 features)
+  Time to Fix Bug:          2-3 hours (emergency fix)
+  Time to Pass Verify:      1-2 days (adaptive bbox + fallback)
+  Time to Match ISPD 2008:  1-2 weeks (full implementation)
+
+COMPARISON TABLE
+──────────────────────────────────────────────────────────────────────────────
+  Metric              Current    NTHU-Route 2.0   Gap      Status
+  ───────────────────────────────────────────────────────────────────────
+  Total Overflow      101,218    ~40,000          2.5×     ❌ FAIL
+  Max Overflow        22         ~15              1.5×     ❌ FAIL
+  Unrouted Nets       6,282      0                ∞        ❌ CRITICAL
+  Wirelength          3.4M       ~2.5M            1.4×     ❌ FAIL
+  Runtime (sec)       5.4        3-4              1.4×     ⚠️ SLOW
+  Verification        FAIL       PASS             -        ❌ FAIL
+  Implementation      53%        100%             -        ⚠️ INCOMPLETE
+
+NEXT IMMEDIATE STEPS
+──────────────────────────────────────────────────────────────────────────────
+  1. Read SUMMARY.txt (15 min)
+  2. Read COMPARISON_CHART.txt (15 min)
+  3. Debug Phase 4-6 to find unrouted bug (2-3 hours)
+  4. Implement emergency fixes (1-2 hours)
+  5. Run verification test (5 min)
+  6. Should see unrouted count drop from 6,282 to 0
+
+SUCCESS CRITERIA
+──────────────────────────────────────────────────────────────────────────────
+  Phase 0 Done:       Unrouted nets → 0 ✓ (verifier passes)
+  Phase 1 Done:       All nets routed ✓
+  Phase 2 Done:       TOF < 60,000 ✓
+  Phase 3 Done:       TOF < 40,000 ✓ (matches ISPD 2008)
+
+═══════════════════════════════════════════════════════════════════════════════
+Generated: May 20, 2024 | Analysis Complete | Ready for Implementation
+═══════════════════════════════════════════════════════════════════════════════

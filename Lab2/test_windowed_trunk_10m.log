@@ -1,0 +1,43 @@
+Tree compaction: twopin 573959 -> 587371, path edges 3493872 -> 3477068, rejected=0
+[NTHU ownership] unique net-edge demand TOF=212538 MOF=104 owners=3477068
+[RRR iter 0] TOF=212538 MOF=104 congH=11913 congV=11456 h=0.5 p=0.5
+[RRR iter 1] TOF=192534 MOF=96 congH=11619 congV=11825 h=1 p=1.5
+[RRR iter 2] TOF=189502 MOF=96 congH=11585 congV=11948 h=1.5 p=2.5
+[RRR iter 3] TOF=187624 MOF=98 congH=11575 congV=11944 h=2 p=3.5
+[RRR iter 4] TOF=186652 MOF=98 congH=11534 congV=11973 h=2.5 p=4.5
+[RRR iter 5] TOF=186170 MOF=98 congH=11483 congV=12029 h=3 p=5.5
+[RRR iter 6] TOF=185730 MOF=98 congH=11554 congV=12049 h=3.5 p=6.5
+[RRR iter 7] TOF=184986 MOF=98 congH=11531 congV=12078 h=4 p=7.5
+[RRR iter 8] TOF=184392 MOF=96 congH=11515 congV=12069 h=4.5 p=8.5
+[RRR iter 9] TOF=183902 MOF=96 congH=11490 congV=12032 h=5 p=9.5
+[RRR iter 10] TOF=183586 MOF=96 congH=11492 congV=12034 h=5.5 p=10.5
+[RRR iter 11] TOF=183370 MOF=96 congH=11536 congV=12076 h=6 p=11.5
+[Interval range 0] TOF=180684 MOF=96
+[Interval range 0] bucket=0 ranges=4 candidates=2000 accepted=469
+[Interval range 0] bucket=1 ranges=1 candidates=2000 accepted=102
+[Interval range 0] bucket=2 ranges=6 candidates=2000 accepted=119
+[Interval range 0] bucket=3 ranges=8 candidates=2000 accepted=790
+[Hotspot repair 0] TOF=134612 MOF=56
+[Hotspot repair 0] candidates=2500 accepted=980
+[Topology rebuild 0] TOF=89604 MOF=40
+[Topology rebuild 0] candidates=25600 accepted=5827 TOF=36334 MOF=34
+[Hotspot repair 0] TOF=36334 MOF=34
+[Hotspot repair 0] candidates=3600 accepted=845
+[Hotspot repair 1] TOF=20884 MOF=26
+[Hotspot repair 1] candidates=3600 accepted=699
+[Hotspot repair 2] TOF=14736 MOF=24
+[Hotspot repair 2] candidates=3600 accepted=619
+[Hotspot repair 3] TOF=10832 MOF=24
+[Hotspot repair 3] candidates=3600 accepted=468
+[Hotspot repair 4] TOF=8418 MOF=22
+[Hotspot repair 4] candidates=3600 accepted=277
+[Hotspot repair 5] TOF=7420 MOF=22
+[Hotspot repair 5] candidates=3600 accepted=195
+After RRR: TOF=6790 MOF=22 congH=1365 congV=1560
+convertGRtoLA  input total overflow=6776  Wlen2D=3911356  maxLen=2417  assignNet=219794
+LA assign net by net
+IntialLA  totalOF=6776  maxOF=8  weightOF=14920  totalVia=2086449
+PostLA  totalOF=6776  maxOF=8  weightOF=14920  totalVia=2081201
+totalOF=6776  maxOF=8  weightOF=14920   Wlen2D=3911356  Via=2081201  totalWL(Wlen2D+Via*1)=5992557 
+Total runtime: 694.036s
+TIME 11:35.09

@@ -1,0 +1,18 @@
+Description
+ 1. Project the design onto a plane.
+ 2. Decompose multi-pin nets by FLUTE.
+ 3. Route multi-pin nets with probabilistic L-shaped pattern routing to get initial congestion map.
+ 4. Change tree topologies of multi-pin nets with edge shifting.
+ 5. Route multi-pin with L-shaped pattern routing.
+ 6. Rip-up and reroute by congested region identification. The routing-techniques are monotonic routing and adaptive multi-source multi-sink maze
+routing.
+ 7. Repeat step 4. until one of the situation is
+satisfied:
+ overflow under a threshold.
+ iteration count reach the maximum iteration
+count limitation.
+ reduction of overflow is suspend too long.
+ some others...
+ 8. Refine the overflowed two-pin net by the same
+routing technique in step 4. but applied with different cost function.
+ 9. Layer assignment.

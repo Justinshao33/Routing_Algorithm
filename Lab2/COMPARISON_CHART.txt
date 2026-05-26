@@ -1,0 +1,209 @@
+================================================================================
+FEATURE COMPARISON CHART: Current vs. NTHU-Route 2.0 (ISPD 2008 Winner)
+================================================================================
+
+PHASE 1: PREPROCESSING & 2D PROJECTION
+────────────────────────────────────────────────────────────────────────────────
+Feature                           Current         NTHU-Route 2.0
+────────────────────────────────────────────────────────────────────────────────
+Grid initialization               ✓               ✓
+Capacity aggregation (3D→2D)      ✓               ✓
+Pin filtering (>1000 pins)        ✓               ✓
+Grid bounds validation            ✓               ✓
+Status                            WORKING         WORKING
+
+PHASE 2: NET DECOMPOSITION
+────────────────────────────────────────────────────────────────────────────────
+Feature                           Current         NTHU-Route 2.0
+────────────────────────────────────────────────────────────────────────────────
+Single-pin net handling           ✓               ✓
+Two-pin net handling              ✓               ✓
+Multi-pin net decomposition       ✓ (MST)         ✓ (FLUTE)
+MST algorithm                     Prim's O(n²)    FLUTE O(1)
+Steiner tree optimization         ✗               ✓ (optimal)
+Edge shifting                     ✗               ✓ (post-routing)
+Quality measure                   SUBOPTIMAL      NEAR-OPTIMAL
+Status                            BROKEN ❌       WORKING ✓
+
+PHASE 3: INITIAL ROUTING  
+────────────────────────────────────────────────────────────────────────────────
+Feature                           Current         NTHU-Route 2.0
+────────────────────────────────────────────────────────────────────────────────
+L-shaped pattern routing          ✓               ✓
+Horizontal-first heuristic        ✓               ✓
+Vertical-first heuristic          ✓               ✓
+Monotonic routing (DP)            ✓ (<100k)       ✓ (<500k)
+Maze routing (Dijkstra)           ✓               ✓
+Maze router fallback              ✗               ✓
+Adaptive bbox expansion           ✗               ✓ (25→1000)
+Priority queue type               Binary heap     Pairing heap
+Coverage success rate             ~96%            ~99.5%
+Status                            PARTIAL ⚠️      WORKING ✓
+
+PHASE 4: RIP-UP & REROUTE (CONGESTION MANAGEMENT)
+────────────────────────────────────────────────────────────────────────────────
+Feature                           Current         NTHU-Route 2.0
+────────────────────────────────────────────────────────────────────────────────
+Basic RRR                         ✓ (global)      ✓ (global)
+Range Router                      ✗               ✓ (intervals)
+Interval-based grouping           ✗               ✓ (10 intervals)
+Congestion-aware routing          ✓ (basic)       ✓ (advanced)
+History-based cost function       ✗               ✓
+Edge cost function                1 + overflow    history_weight × sigmoid
+Cost decay across iterations      None            ✓ (gradual)
+Hotspot targeting                 Global          Targeted (range-based)
+Adaptive region expansion         ✗               ✓
+Maximum iterations                30              150-200
+Quality improvement per iter      Diminishing     Steady
+Final TOF (adaptec1.gr)          101,218         ~40,000-50,000
+Final MOF (adaptec1.gr)          22              ~15-20
+Status                            INEFFICIENT ⚠️  EFFECTIVE ✓
+
+PHASE 5: 3D LAYER ASSIGNMENT
+────────────────────────────────────────────────────────────────────────────────
+Feature                           Current         NTHU-Route 2.0
+────────────────────────────────────────────────────────────────────────────────
+BFS-based assignment              ✓               ✓
+Via cost accounting               ✓               ✓
+Layer capacity constraints        ✓               ✓
+Net prioritization by overflow    ✓               ✓
+K-shortest path selection         ✓               ✓
+Via minimization                  ✓               ✓
+Dynamic programming               ✓               ✓
+Status                            WORKING ✓       WORKING ✓
+
+PHASE 6: POST-PROCESSING & REFINEMENT
+────────────────────────────────────────────────────────────────────────────────
+Feature                           Current         NTHU-Route 2.0
+────────────────────────────────────────────────────────────────────────────────
+Overflow reduction refinement     ✗               ✓
+Wirelength optimization           ✗               ✓
+Via minimization post-pass        ✗               ✓
+Fine-grain layer re-assignment    ✗               ✓
+Output generation                 ✓               ✓
+Status                            MISSING ✗       WORKING ✓
+
+SUPPORTING FEATURES
+────────────────────────────────────────────────────────────────────────────────
+Feature                           Current         NTHU-Route 2.0
+────────────────────────────────────────────────────────────────────────────────
+Multi-threading                   ✗               ✓ (pthread)
+Detailed logging                  Minimal         ✓ (comprehensive)
+Command-line configuration        ✗               ✓
+Performance profiling             ✗               ✓
+Data structure optimization       Basic           ✓ (Boost.heap)
+Sparse grid representation        ✗               ✓ (large grids)
+Memory efficiency                 O(grid²)        O(grid²) sparse
+Cache locality optimization       Poor            Good
+Status                            MINIMAL ✗       COMPLETE ✓
+
+================================================================================
+QUALITY METRICS COMPARISON
+================================================================================
+
+Metric                Current       NTHU-Route 2.0   Target (ours)
+────────────────────────────────────────────────────────────────────
+Total Overflow        101,218       ~40,000-50,000   ≤50,000
+Max Overflow          22            ~15-20           ≤20
+Unrouted Nets         6,282         0                0
+Wirelength (2D)       3,415,183     ~2,500,000       ~2,800,000
+Via Count             1,906,966     ~1,200,000       ~1,400,000
+Runtime (seconds)     5.4           3-4              4-5
+Verification         FAIL ❌        PASS ✓           PASS ✓
+Winner at ISPD 2008  No            Yes (11/16)       Target: Yes
+
+================================================================================
+CRITICAL BUGS & ISSUES
+================================================================================
+
+CURRENT IMPLEMENTATION BUGS:
+────────────────────────────────────────────────────────────────────────────────
+1. UNROUTED NET BUG (CRITICAL)
+   - 6,282 multi-location nets appear unrouted in final output
+   - Roots: Route loss between LA and Phase 6 appending
+   - Impact: Verification fails; "ERROR has unrouted net"
+   - Fix priority: IMMEDIATE
+
+2. NO ADAPTIVE BBOX EXPANSION
+   - Maze router fails silently on large bounding boxes
+   - Some nets cannot be routed regardless of congestion
+   - Contributes to unrouted net count
+   - Fix priority: IMMEDIATE
+
+3. NO MAZE ROUTER FALLBACK
+   - L-pattern fails → no fallback to maze routing
+   - Should try monotonic, then maze, then full grid
+   - Fix priority: HIGH
+
+4. SUBOPTIMAL MST DECOMPOSITION
+   - Prim's O(n²) vs. FLUTE O(1)
+   - No Steiner tree optimization
+   - Poor topology for multi-pin nets
+   - Fix priority: HIGH
+
+5. NO HISTORY-BASED COST
+   - Routes converge to same congested edges
+   - RRR iterations show diminishing returns
+   - Cannot efficiently resolve hotspots
+   - Fix priority: MEDIUM
+
+REFERENCE IMPLEMENTATION STRENGTHS:
+────────────────────────────────────────────────────────────────────────────────
+1. ROBUST ROUTING (99.5% nets routed)
+   - Adaptive bbox expansion: 25→100→500→FULL
+   - Multiple fallback strategies
+   - Guaranteed routing for all valid nets
+
+2. EFFICIENT RRR (targeted range-based)
+   - 10 congestion intervals processed sequentially
+   - Only relevant nets rerouted per interval
+   - Adaptive region expansion for persistent hotspots
+
+3. SMART COST FUNCTION (history-aware)
+   - Edges that overflow repeatedly get higher penalty
+   - Prevents repetitive routing through same congestion
+   - Converges faster to near-optimal solutions
+
+4. FLUTE STEINER OPTIMIZATION
+   - Pre-calculated optimal trees (O(1) lookup)
+   - Better initial wirelength & congestion distribution
+   - Significantly reduces need for rerouting
+
+================================================================================
+IMPLEMENTATION ROADMAP TO MATCH ISPD 2008 QUALITY
+================================================================================
+
+PHASE 0: EMERGENCY BUG FIX (1 day)
+────────────────────────────────────────────────────────────────────────────────
+Task                              Effort    Impact    Verification
+────────────────────────────────────────────────────────────────────────────────
+Add route integrity logging       2h        HIGH      adaptec1.gr
+Find where routes are lost        2h        HIGH      /
+Fix expandPathsToUnitEdges if needed 2h     HIGH      /
+Add maze router fallback          1h        HIGH      → 0 unrouted nets
+────────────────────────────────────────────────────────────────────────────────
+Expected result: adaptec1.gr verifies successfully
+
+PHASE 1: ROUTING IMPROVEMENT (3-5 days)
+────────────────────────────────────────────────────────────────────────────────
+Task                              Effort    Impact    Final TOF
+────────────────────────────────────────────────────────────────────────────────
+Implement FLUTE integration       3d        HIGH      → ~60,000
+Add history-based cost            1d        HIGH      → ~50,000
+Range router with intervals       2d        MEDIUM    → ~45,000
+────────────────────────────────────────────────────────────────────────────────
+Expected result: TOF ~45,000-50,000 (close to ISPD target)
+
+PHASE 2: OPTIMIZATION (1-2 weeks)
+────────────────────────────────────────────────────────────────────────────────
+Task                              Effort    Impact    Final Result
+────────────────────────────────────────────────────────────────────────────────
+Edge shifting optimization        2d        MEDIUM    → ~40,000 TOF
+Post-processing refinement        1d        MEDIUM    → 1.2M vias
+Pairing heap for priority queue   1d        MEDIUM    → 3-4s runtime
+Multi-threading (pthread)         2d        LOW       → 2-3s runtime
+Data structure optimization       1d        LOW       → 10% faster
+────────────────────────────────────────────────────────────────────────────────
+Expected result: Match ISPD 2008 quality on adaptec1.gr
+
+================================================================================

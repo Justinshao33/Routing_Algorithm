@@ -1,0 +1,98 @@
+Channel density: 19, delta: 20
+Trial 1 @ 0.00072643s: V=2 H=1 tracks=27 coupling=1.1875 WL=6337 vias=315 cost=38.6534 (m0 s2)
+Trial 2 @ 0.00149789s: V=1 H=0 tracks=26 coupling=0.754902 WL=6096 vias=315 cost=36.7697 (m0 s3)
+Trial 3 @ 0.00207783s: V=0 H=0 tracks=29 coupling=0.194915 WL=6530 vias=303 cost=42.7116 (m0 s1)
+Trial 12 @ 0.00790456s: V=0 H=0 tracks=28 coupling=0.847458 WL=6253 vias=301 cost=40.6296 (m1 s3)
+Trial 15 @ 0.00986077s: V=0 H=0 tracks=27 coupling=0 WL=6121 vias=297 cost=38.6503 (m0 s7)
+Trial 211 @ 0.15361s: V=0 H=0 tracks=27 coupling=0.174419 WL=5995 vias=287 cost=38.6486 (m0 s6)
+Trial 275 @ 0.201835s: V=0 H=0 tracks=25 coupling=0.888889 WL=5939 vias=309 cost=34.9783 (m1 s3)
+Trial 3894 @ 2.89194s: V=0 H=0 tracks=25 coupling=0 WL=5919 vias=307 cost=34.978 (m1 s1)
+Trial 4744 @ 3.53478s: V=0 H=0 tracks=25 coupling=0 WL=5903 vias=301 cost=34.9775 (m0 s3)
+Trial 5000 @ 3.72872s: best tracks=25 coupling=0 cost=34.9775
+Trial 8151 @ 6.06274s: V=0 H=0 tracks=24 coupling=0.805085 WL=5881 vias=319 cost=33.2759 (m0 s3)
+Trial 9187 @ 6.80836s: V=0 H=0 tracks=24 coupling=0.838983 WL=5839 vias=317 cost=33.2754 (m0 s3)
+Trial 10000 @ 7.39572s: best tracks=24 coupling=0.838983 cost=33.2754
+Trial 15000 @ 11.1157s: best tracks=24 coupling=0.838983 cost=33.2754
+Trial 20000 @ 14.7546s: best tracks=24 coupling=0.838983 cost=33.2754
+Trial 24939 @ 18.5231s: V=0 H=0 tracks=24 coupling=1.39535 WL=5878 vias=305 cost=33.2752 (m0 s0)
+Trial 25000 @ 18.5698s: best tracks=24 coupling=1.39535 cost=33.2752
+Trial 30000 @ 22.5136s: best tracks=24 coupling=1.39535 cost=33.2752
+Trial 35000 @ 26.272s: best tracks=24 coupling=1.39535 cost=33.2752
+Trial 40000 @ 29.9097s: best tracks=24 coupling=1.39535 cost=33.2752
+Trial 45000 @ 33.4516s: best tracks=24 coupling=1.39535 cost=33.2752
+Trial 50000 @ 36.9657s: best tracks=24 coupling=1.39535 cost=33.2752
+Trial 53583 @ 39.5005s: V=0 H=0 tracks=24 coupling=1.06475 WL=5804 vias=301 cost=33.2743 (m0 s3)
+Trial 55000 @ 40.4988s: best tracks=24 coupling=1.06475 cost=33.2743
+Trial 60000 @ 43.9928s: best tracks=24 coupling=1.06475 cost=33.2743
+Trial 65000 @ 47.4558s: best tracks=24 coupling=1.06475 cost=33.2743
+Trial 70000 @ 50.9235s: best tracks=24 coupling=1.06475 cost=33.2743
+Trial 75000 @ 54.4503s: best tracks=24 coupling=1.06475 cost=33.2743
+Trial 80000 @ 58.129s: best tracks=24 coupling=1.06475 cost=33.2743
+Trial 81190 @ 59.0121s: V=0 H=0 tracks=24 coupling=0 WL=5831 vias=297 cost=33.2743 (m0 s3)
+Trial 85000 @ 61.7697s: best tracks=24 coupling=0 cost=33.2743
+Trial 90000 @ 65.5445s: best tracks=24 coupling=0 cost=33.2743
+Trial 95000 @ 69.0658s: best tracks=24 coupling=0 cost=33.2743
+Trial 100000 @ 72.6846s: best tracks=24 coupling=0 cost=33.2743
+Trial 105000 @ 76.1956s: best tracks=24 coupling=0 cost=33.2743
+Trial 110000 @ 79.705s: best tracks=24 coupling=0 cost=33.2743
+Trial 115000 @ 83.2501s: best tracks=24 coupling=0 cost=33.2743
+Trial 120000 @ 86.7509s: best tracks=24 coupling=0 cost=33.2743
+Trial 125000 @ 90.2689s: best tracks=24 coupling=0 cost=33.2743
+Trial 130000 @ 93.8505s: best tracks=24 coupling=0 cost=33.2743
+Trial 135000 @ 97.3561s: best tracks=24 coupling=0 cost=33.2743
+Trial 140000 @ 100.829s: best tracks=24 coupling=0 cost=33.2743
+Trial 145000 @ 104.279s: best tracks=24 coupling=0 cost=33.2743
+Trial 150000 @ 107.766s: best tracks=24 coupling=0 cost=33.2743
+Trial 155000 @ 111.309s: best tracks=24 coupling=0 cost=33.2743
+Trial 160000 @ 114.884s: best tracks=24 coupling=0 cost=33.2743
+Trial 165000 @ 118.591s: best tracks=24 coupling=0 cost=33.2743
+Trial 170000 @ 122.286s: best tracks=24 coupling=0 cost=33.2743
+Trial 175000 @ 125.781s: best tracks=24 coupling=0 cost=33.2743
+Trial 180000 @ 129.36s: best tracks=24 coupling=0 cost=33.2743
+Trial 185000 @ 132.839s: best tracks=24 coupling=0 cost=33.2743
+Trial 190000 @ 136.343s: best tracks=24 coupling=0 cost=33.2743
+Trial 195000 @ 139.807s: best tracks=24 coupling=0 cost=33.2743
+Trial 200000 @ 143.222s: best tracks=24 coupling=0 cost=33.2743
+Trial 205000 @ 146.673s: best tracks=24 coupling=0 cost=33.2743
+Trial 210000 @ 150.115s: best tracks=24 coupling=0 cost=33.2743
+Trial 215000 @ 153.53s: best tracks=24 coupling=0 cost=33.2743
+Trial 220000 @ 156.977s: best tracks=24 coupling=0 cost=33.2743
+Trial 225000 @ 160.486s: best tracks=24 coupling=0 cost=33.2743
+Trial 230000 @ 164.005s: best tracks=24 coupling=0 cost=33.2743
+Trial 235000 @ 167.542s: best tracks=24 coupling=0 cost=33.2743
+Trial 240000 @ 171.034s: best tracks=24 coupling=0 cost=33.2743
+Trial 242127 @ 172.616s: V=0 H=0 tracks=24 coupling=0 WL=5767 vias=295 cost=33.2736 (m0 s3)
+Trial 245000 @ 174.615s: best tracks=24 coupling=0 cost=33.2736
+Trial 250000 @ 178.071s: best tracks=24 coupling=0 cost=33.2736
+Trial 255000 @ 181.481s: best tracks=24 coupling=0 cost=33.2736
+Trial 260000 @ 184.881s: best tracks=24 coupling=0 cost=33.2736
+Trial 265000 @ 188.295s: best tracks=24 coupling=0 cost=33.2736
+Trial 270000 @ 191.738s: best tracks=24 coupling=0 cost=33.2736
+Trial 275000 @ 195.184s: best tracks=24 coupling=0 cost=33.2736
+Trial 280000 @ 198.619s: best tracks=24 coupling=0 cost=33.2736
+Trial 285000 @ 202.21s: best tracks=24 coupling=0 cost=33.2736
+Trial 290000 @ 205.741s: best tracks=24 coupling=0 cost=33.2736
+Trial 295000 @ 209.604s: best tracks=24 coupling=0 cost=33.2736
+Trial 300000 @ 213.318s: best tracks=24 coupling=0 cost=33.2736
+Trial 305000 @ 217.031s: best tracks=24 coupling=0 cost=33.2736
+Trial 310000 @ 220.52s: best tracks=24 coupling=0 cost=33.2736
+Trial 315000 @ 223.994s: best tracks=24 coupling=0 cost=33.2736
+Trial 320000 @ 227.453s: best tracks=24 coupling=0 cost=33.2736
+Trial 325000 @ 230.87s: best tracks=24 coupling=0 cost=33.2736
+Trial 330000 @ 234.357s: best tracks=24 coupling=0 cost=33.2736
+Trial 335000 @ 237.968s: best tracks=24 coupling=0 cost=33.2736
+Trial 340000 @ 241.617s: best tracks=24 coupling=0 cost=33.2736
+Trial 345000 @ 245.112s: best tracks=24 coupling=0 cost=33.2736
+Trial 350000 @ 248.521s: best tracks=24 coupling=0 cost=33.2736
+Trial 355000 @ 251.952s: best tracks=24 coupling=0 cost=33.2736
+Trial 360000 @ 255.394s: best tracks=24 coupling=0 cost=33.2736
+Trial 365000 @ 258.819s: best tracks=24 coupling=0 cost=33.2736
+Trial 370000 @ 262.239s: best tracks=24 coupling=0 cost=33.2736
+Trial 375000 @ 265.647s: best tracks=24 coupling=0 cost=33.2736
+Trial 380000 @ 269.062s: best tracks=24 coupling=0 cost=33.2736
+Trial 385000 @ 272.61s: best tracks=24 coupling=0 cost=33.2736
+Trial 387639 @ 274.482s: V=0 H=0 tracks=24 coupling=0 WL=5735 vias=301 cost=33.2736 (m0 s3)
+Trial 390000 @ 276.15s: best tracks=24 coupling=0 cost=33.2736
+Trial 391175 @ 276.962s: V=0 H=0 tracks=24 coupling=0 WL=5741 vias=299 cost=33.2735 (m0 s3)
+Trial 395000 @ 279.593s: best tracks=24 coupling=0 cost=33.2735
+Total trials: 395591, best: V=0 H=0 tracks=24 coupling=0 WL=5741 vias=299 cost=33.2735
